@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel das Anfitriãs — Favoreto's Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .admin-shell { max-width: 880px; margin: 32px auto; padding: 28px 20px; }
+    .admin-card { background: #FFFDF9; border: 2.5px solid var(--ink-charcoal); border-radius: 22px; padding: 28px; margin-bottom: 24px; }
+    .admin-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .admin-stats { display: inline-flex; padding: 8px 18px; border-radius: 999px; background: var(--accent-yellow); font-family: var(--font-display); font-weight: 700; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .admin-toolbar input { flex: 1; min-width: 220px; min-height: 46px; padding: 10px 14px; border: 2px solid var(--border-sketch); border-radius: 12px; font-family: var(--font-body); }
+    .guest-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 12px 10px; border-bottom: 1.5px dashed var(--border-sketch); }
+    th { font-family: var(--font-display); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="editorial-frame">
+    <main class="admin-shell">
+      <div class="admin-top">
+        <div>
+          <h1 class="section-title" style="margin-bottom:4px;">Lista de Confirmados</h1>
+          <p style="margin:0;color:var(--ink-soft);">Acesso exclusivo das organizadoras • Favoreto's Birthday</p>
+        </div>
+        <a href="./index.html" class="btn btn-secondary">Voltar ao convite</a>
+      </div>
+
+      <section class="admin-card" id="login-section">
+        <h2 style="font-family:var(--font-display);margin-top:0;">Entrar como organizadora</h2>
+        <form id="admin-login-form">
+          <div class="form-field">
+            <label for="admin-email">E-mail de acesso</label>
+            <input type="email" id="admin-email" required autocomplete="username" style="width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--border-sketch);border-radius:12px;" />
+          </div>
+          <div class="form-field">
+            <label for="admin-password">Senha</label>
+            <input type="password" id="admin-password" required autocomplete="current-password" style="width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--border-sketch);border-radius:12px;" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="login-btn">Acessar lista</button>
+          <p class="field-error" id="login-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="dashboard-section" hidden>
+        <div class="admin-card">
+          <div class="admin-top" style="margin-bottom:12px;">
+            <h2 style="font-family:var(--font-display);margin:0;">Configuração do Ano (Contagem Regressiva)</h2>
+          </div>
+          <form id="year-form" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <label for="event-year-input" style="font-weight:600;">Ano oficial de 30/01:</label>
+            <input type="number" id="event-year-input" min="2026" max="2035" placeholder="2027" style="width:140px;min-height:46px;padding:8px 12px;border:2px solid var(--border-sketch);border-radius:12px;" />
+            <button type="submit" class="btn btn-primary">Salvar ano</button>
+            <span id="year-save-status" style="font-weight:600;"></span>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-top">
+            <span class="admin-stats" id="total-count">0 confirmados</span>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="export-csv-btn">Exportar CSV</button>
+              <button type="button" class="btn btn-secondary" id="logout-btn">Sair</button>
+            </div>
+          </div>
+
+          <div class="admin-toolbar">
+            <input type="search" id="search-guest" placeholder="Buscar convidado pelo nome..." />
+          </div>
+
+          <div class="guest-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nome completo</th>
+                  <th>Status</th>
+                  <th>Data / Horário</th>
+                </tr>
+              </thead>
+              <tbody id="guest-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
