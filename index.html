@@ -15,25 +15,28 @@
 
   <link rel="stylesheet" href="./styles.css" />
 
-  <!-- Ajustes visuais dedicados para valorizar o convite original e o layout limpo -->
+  <!-- Ajustes visuais dedicados para centralizar a abertura sem a imagem -->
   <style>
     .hero {
-      padding-top: 48px;
-      padding-bottom: 64px;
+      padding-top: 64px;
+      padding-bottom: 68px;
     }
 
-    .invite-paper-wrap {
-      padding: 14px;
-      background-color: #FFFDF9;
-      border: 2.5px solid #2F2428;
-      border-radius: 18px;
-      box-shadow: 8px 10px 0 #FFF1A8, 14px 16px 0 #F9C6D3;
-      transform: rotate(1.2deg);
-      transition: transform 0.35s ease;
+    .hero-grid {
+      grid-template-columns: 1fr !important;
+      justify-items: center;
     }
 
-    .invite-paper-wrap:hover {
-      transform: rotate(0deg) translateY(-3px);
+    .hero-copy {
+      text-align: center !important;
+      padding-left: 0 !important;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
     }
 
     .editorial-story-card {
@@ -97,7 +100,7 @@
 
   <div class="editorial-frame">
     <!-- =====================================================
-         SEÇÃO 1 — ABERTURA / HERO
+         SEÇÃO 1 — ABERTURA / HERO (CENTRALIZADA, SEM IMAGEM)
     ====================================================== -->
     <header class="hero section" id="inicio">
       <div class="container hero-grid">
@@ -121,16 +124,6 @@
             </a>
           </div>
         </div>
-
-        <figure class="hero-invite-showcase reveal delay-1">
-          <div class="invite-paper-wrap">
-            <img
-              src="./assets/convite-original.png"
-              alt="Arte original do convite Favoreto's Birthday com ilustração de festa à mesa, dia 30/01, Society Favoreto"
-              class="invite-original-img"
-            />
-          </div>
-        </figure>
       </div>
     </header>
 
@@ -161,7 +154,6 @@
       ====================================================== -->
       <section id="vale-da-festa" class="vale-section" aria-labelledby="vale-titulo">
         <style>
-          /* ---- Estilos isolados do bloco "Vale da Festa" ---- */
           .vale-section {
             padding: 56px 20px;
             background-color: #FFF9F2;
@@ -217,7 +209,6 @@
             transform: scale(0.98);
           }
 
-          /* Área do ticket / cupom recortado */
           .vale-palco {
             margin-top: 28px;
           }
@@ -235,7 +226,6 @@
             animation: valeEntrada 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
           }
 
-          /* Recortes laterais simulando picote de ingresso artesanal */
           .vale-ticket::before,
           .vale-ticket::after {
             content: "";
@@ -375,7 +365,6 @@
 
               palco.hidden = false;
 
-              /* Reinicia a animação suave a cada novo sorteio */
               ticket.style.animation = "none";
               void ticket.offsetWidth;
               ticket.style.animation = "";
@@ -400,7 +389,6 @@
               <span>30 DE JANEIRO</span>
               <span class="time-display">17 HORAS</span>
             </h2>
-            <!-- Mantido oculto apenas para compatibilidade com app.js -->
             <p class="year-badge" id="confirmed-year-label" hidden aria-hidden="true"></p>
           </div>
 
@@ -436,7 +424,6 @@
                 <a href="#" id="gcal-link" target="_blank" rel="noopener noreferrer" class="calendar-option">
                   Google Agenda
                 </a>
-                <!-- Mantido oculto para evitar erro no app.js caso ainda não editado -->
                 <button type="button" id="ics-download-btn" hidden aria-hidden="true"></button>
               </div>
               <p class="helper-note" id="calendar-note" hidden></p>
