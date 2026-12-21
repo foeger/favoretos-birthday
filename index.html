@@ -15,7 +15,6 @@
 
   <link rel="stylesheet" href="./styles.css" />
 
-  <!-- Ajustes visuais e adaptação completa para mobile -->
   <style>
     .hero {
       padding-top: 64px;
@@ -84,6 +83,7 @@
 
     /* Mantém compatibilidade com app.js sem exibir esses itens */
     #confirmed-year-label,
+    #add-calendar-btn,
     #ics-download-btn {
       display: none !important;
     }
@@ -170,7 +170,7 @@
       .form-field input[type="text"] {
         min-height: 46px;
         padding: 10px 14px;
-        font-size: 16px; /* Evita zoom automático no iPhone */
+        font-size: 16px;
         border-radius: 12px;
       }
 
@@ -291,237 +291,6 @@
         </div>
       </section>
 
-      <!-- BLOCO ISOLADO: SORTEIE SEU VALE DA FESTA -->
-      <section id="vale-da-festa" class="vale-section" aria-labelledby="vale-titulo">
-        <style>
-          .vale-section {
-            padding: 52px 16px;
-            background-color: #FFF9F2;
-            border-top: 2px dashed rgba(47, 36, 40, 0.18);
-            border-bottom: 2px dashed rgba(47, 36, 40, 0.18);
-            text-align: center;
-            color: #2F2428;
-          }
-
-          .vale-container {
-            max-width: 620px;
-            margin: 0 auto;
-          }
-
-          .vale-titulo {
-            margin: 0 0 10px;
-            font-family: 'Fredoka', system-ui, sans-serif;
-            font-size: clamp(1.65rem, 4.5vw, 2.4rem);
-            line-height: 1.15;
-            color: #2F2428;
-          }
-
-          .vale-subtitulo {
-            margin: 0 0 24px;
-            font-size: 1rem;
-            color: #5A494F;
-          }
-
-          .vale-botao {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 48px;
-            padding: 12px 26px;
-            border-radius: 999px;
-            border: 2.5px solid #2F2428;
-            background-color: #FFF1A8;
-            color: #2F2428;
-            font-family: 'Fredoka', system-ui, sans-serif;
-            font-size: 1.04rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-          }
-
-          .vale-botao:hover,
-          .vale-botao:focus-visible {
-            background-color: #F9C6D3;
-            transform: translateY(-2px);
-          }
-
-          .vale-botao:active {
-            transform: scale(0.98);
-          }
-
-          .vale-palco {
-            margin-top: 24px;
-          }
-
-          .vale-ticket {
-            position: relative;
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 24px 26px 18px;
-            background-color: #FFFDF9;
-            border: 2.5px dashed #2F2428;
-            border-radius: 20px;
-            box-shadow: 0 6px 0 #F9C6D3;
-            overflow: hidden;
-            animation: valeEntrada 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-          }
-
-          .vale-ticket::before,
-          .vale-ticket::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            width: 22px;
-            height: 22px;
-            background-color: #FFF9F2;
-            border: 2.5px solid #2F2428;
-            border-radius: 50%;
-            transform: translateY(-50%);
-          }
-
-          .vale-ticket::before {
-            left: -13px;
-          }
-
-          .vale-ticket::after {
-            right: -13px;
-          }
-
-          .vale-selo {
-            display: inline-block;
-            margin-bottom: 12px;
-            padding: 4px 14px;
-            border-radius: 999px;
-            background-color: #FFF1A8;
-            border: 1.5px solid #2F2428;
-            font-family: 'Fredoka', system-ui, sans-serif;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: #2F2428;
-          }
-
-          .vale-texto {
-            margin: 0 0 16px;
-            font-family: 'Fredoka', system-ui, sans-serif;
-            font-size: clamp(1.18rem, 3.6vw, 1.55rem);
-            line-height: 1.3;
-            color: #2F2428;
-          }
-
-          .vale-rodape {
-            padding-top: 12px;
-            border-top: 1.5px dashed rgba(47, 36, 40, 0.28);
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #5A494F;
-            letter-spacing: 0.02em;
-          }
-
-          @keyframes valeEntrada {
-            from {
-              opacity: 0;
-              transform: translateY(10px) scale(0.96);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0) scale(1);
-            }
-          }
-
-          @media (max-width: 480px) {
-            .vale-section {
-              padding: 44px 14px;
-            }
-
-            .vale-ticket {
-              padding: 20px 22px 16px;
-            }
-          }
-        </style>
-
-        <div class="vale-container">
-          <h2 id="vale-titulo" class="vale-titulo">Sorteie seu Vale da Festa! 🎟️</h2>
-          <p class="vale-subtitulo">Clique no botão, tire um print e apresente seu vale no dia 30/01!</p>
-
-          <button type="button" id="btn-sortear-vale" class="vale-botao">
-            ✨ Sortear meu vale
-          </button>
-
-          <div id="vale-palco" class="vale-palco" aria-live="polite" hidden>
-            <div id="vale-ticket" class="vale-ticket">
-              <span class="vale-selo">Favoreto's Birthday</span>
-              <p id="vale-texto" class="vale-texto"></p>
-              <div id="vale-rodape" class="vale-rodape"></div>
-            </div>
-          </div>
-        </div>
-
-        <script>
-          (function () {
-            /* =========================================================
-               LISTA DE VALES DA FESTA
-               Para adicionar ou editar vales, basta alterar os itens
-               deste array mantendo cada frase entre aspas e vírgula.
-            ========================================================= */
-            const VALES_DA_FESTA = [
-              "🍺 Vale 1 copo de cerveja bem gelada",
-              "🍹 Vale 1 caipirinha especial",
-              "🎂 Vale 1 pedaço caprichado de bolo",
-              "💃 Vale 1 dança com uma das aniversariantes",
-              "📸 Vale 1 foto com as aniversariantes",
-              "🥂 Vale 1 brinde na hora do parabéns",
-              "🤗 Vale 1 abraço apertado das aniversariantes",
-              "🎶 Vale escolher 1 música pra tocar na festa"
-            ];
-
-            const botao = document.getElementById("btn-sortear-vale");
-            const palco = document.getElementById("vale-palco");
-            const ticket = document.getElementById("vale-ticket");
-            const textoEl = document.getElementById("vale-texto");
-            const rodapeEl = document.getElementById("vale-rodape");
-
-            let ultimoIndice = -1;
-            let jaSorteou = false;
-
-            function sortearIndiceSemRepetir() {
-              if (VALES_DA_FESTA.length <= 1) return 0;
-              let novoIndice;
-              do {
-                novoIndice = Math.floor(Math.random() * VALES_DA_FESTA.length);
-              } while (novoIndice === ultimoIndice);
-              return novoIndice;
-            }
-
-            function gerarCodigoFicticio(indice) {
-              const numero = String(indice + 1).padStart(2, "0");
-              const sufixo = Math.floor(100 + Math.random() * 900);
-              return `VALE-${numero}${sufixo} • Válido somente em 30/01 • Society Favoreto`;
-            }
-
-            botao.addEventListener("click", function () {
-              const indiceSorteado = sortearIndiceSemRepetir();
-              ultimoIndice = indiceSorteado;
-
-              textoEl.textContent = VALES_DA_FESTA[indiceSorteado];
-              rodapeEl.textContent = gerarCodigoFicticio(indiceSorteado);
-
-              palco.hidden = false;
-
-              ticket.style.animation = "none";
-              void ticket.offsetWidth;
-              ticket.style.animation = "";
-
-              if (!jaSorteou) {
-                jaSorteou = true;
-                botao.textContent = "Sortear outro vale ✨";
-              }
-            });
-          })();
-        </script>
-      </section>
-
       <!-- SEÇÃO 3 — DATA E CONTAGEM REGRESSIVA -->
       <section class="date-countdown section" id="data" aria-labelledby="data-heading">
         <div class="container countdown-layout">
@@ -559,15 +328,20 @@
             </div>
 
             <div class="calendar-actions">
-              <button type="button" class="btn btn-secondary" id="add-calendar-btn">
-                Adicionar ao calendário
-              </button>
-              <div class="calendar-menu" id="calendar-menu" hidden>
-                <a href="#" id="gcal-link" target="_blank" rel="noopener noreferrer" class="calendar-option">
-                  Google Agenda
-                </a>
-                <button type="button" id="ics-download-btn" hidden aria-hidden="true"></button>
-              </div>
+              <a
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Favoreto%27s+Birthday+%E2%80%94+Marilza+%26+Isabely&dates=20270130T200000Z%2F20270131T020000Z&details=Comemora%C3%A7%C3%A3o+conjunta+de+anivers%C3%A1rio+de+Marilza+e+Isabely%21&location=Society+Favoreto%2C+Rua+Flaviano+Ara%C3%BAjo%2C+26%2C+Santana+%E2%80%93+Cariacica+%E2%80%93+ES%2C+CEP%3A+29154-172"
+                id="gcal-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                Google Agenda
+              </a>
+
+              <!-- Mantidos ocultos apenas para compatibilidade com app.js -->
+              <button type="button" id="add-calendar-btn" hidden aria-hidden="true"></button>
+              <div id="calendar-menu" hidden aria-hidden="true"></div>
+              <button type="button" id="ics-download-btn" hidden aria-hidden="true"></button>
               <p class="helper-note" id="calendar-note" hidden></p>
             </div>
           </div>
